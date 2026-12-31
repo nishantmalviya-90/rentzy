@@ -21,7 +21,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   });
 
   /** Changes who is logged in and forgets the old account's data, so it never shows to someone else. */
-  function switchUser(user: User | null) {
+  async function switchUser(user: User | null) {
+    // The first "who is logged in?" request can still be on its way when the server is slow. Its old answer must not win.
+    await queryClient.cancelQueries({ queryKey: ['me'] });
     queryClient.setQueryData(['me'], user);
     queryClient.resetQueries({ predicate: (query) => query.queryKey[0] !== 'me' });
   }
@@ -31,12 +33,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     loading: isPending,
     async signIn(path, body) {
       const { user } = await api.post<{ user: User }>(path, body);
-      switchUser(user);
+      await switchUser(user);
       return user;
     },
     async signOut() {
       await api.post('/auth/logout');
-      switchUser(null);
+      await switchUser(null);
     },
   };
   return <AuthContext value={value}>{children}</AuthContext>;

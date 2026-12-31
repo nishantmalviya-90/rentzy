@@ -2,6 +2,10 @@
 
 A rental marketplace. People list things they own, and other people rent them by the day: cameras, tents, bikes, outfits, instruments.
 
+**Live site: [rentzy-rentals.onrender.com](https://rentzy-rentals.onrender.com)**
+
+It runs on free hosting. After a quiet spell the first load of items can take about a minute, and then it is quick.
+
 ![Home page](docs/home.webp)
 
 This is a portfolio project. The items, owners and reviews are samples, and payments are in test mode, so no money moves.
