@@ -2,7 +2,7 @@
 # The website is a static site, so it opens at once. The API sleeps on the free plan and wakes when someone visits.
 services:
   - type: web
-    name: rentzy-api
+    name: rentzy-rentals-api
     runtime: node
     plan: free
     # Closest region to India. The Neon database should be in Singapore too
@@ -16,7 +16,7 @@ services:
       - key: NODE_VERSION
         value: '24'
       - key: CLIENT_ORIGIN
-        value: https://rentzy.onrender.com
+        value: https://rentzy-rentals.onrender.com
       - key: JWT_SECRET
         generateValue: true
       # Render asks for these values. They are never stored in GitHub.
@@ -28,7 +28,7 @@ services:
         sync: false
 
   - type: web
-    name: rentzy
+    name: rentzy-rentals
     runtime: static
     buildCommand: npm ci --include=dev && npm run build -w client
     staticPublishPath: client/dist
@@ -37,12 +37,12 @@ services:
         value: '24'
       # Live updates connect straight to the API, because the rewrite below does not carry WebSockets
       - key: VITE_API_ORIGIN
-        value: https://rentzy-api.onrender.com
+        value: https://rentzy-rentals-api.onrender.com
     routes:
       # The browser sees one website, so the login cookie stays first-party
       - type: rewrite
         source: /api/*
-        destination: https://rentzy-api.onrender.com/api/*
+        destination: https://rentzy-rentals-api.onrender.com/api/*
       - type: rewrite
         source: /*
         destination: /index.html
