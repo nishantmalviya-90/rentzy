@@ -36,7 +36,7 @@ function Gallery({ card }: { card: Card }) {
           <motion.span key={src} initial={index || photos.length < card.photos.length ? { opacity: 0.4 } : false} animate={{ opacity: 1 }} className="block">
             <span className="block overflow-hidden rounded-[2rem]" style={{ viewTransitionName: 'item-photo' }}>
               <span className="block transition-transform duration-300 ease-out" style={{ transform: origin ? 'scale(1.7)' : 'none', transformOrigin: origin }}>
-                <Photo src={src} category={card.category} alt={card.title} eager className="aspect-[4/3.6] lg:aspect-[4/3.4] lg:max-h-[72dvh]" />
+                <Photo src={src} category={card.category} alt={card.title} eager className="aspect-[4/3.6] lg:aspect-[4/3.4] w-full lg:max-h-[72dvh]" />
               </span>
             </span>
           </motion.span>
