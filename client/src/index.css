@@ -39,14 +39,19 @@
   :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
   }
 }
 
-@utility wrap { width: min(100% - 2rem, 78rem); margin-inline: auto; }
+/* Page width: almost the full window, with a side gap that grows from 1rem on phones to 3rem */
+@utility wrap { width: min(100% - 2 * clamp(1rem, 3vw, 3rem), 104rem); margin-inline: auto; }
 @utility aurora { background-image: linear-gradient(110deg, var(--violet), var(--rose)); color: #fff; }
 @utility tile { background-image: var(--tile); }
 @utility no-bar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+/* Entrance of the first screen. Plain CSS, so it stays smooth while data is loading */
+@utility rise { animation: rise 0.7s var(--ease-out-soft) var(--delay, 0s) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(2.5rem); } }
 
 @utility skeleton {
   background: linear-gradient(90deg, var(--sunk) 30%, var(--line) 50%, var(--sunk) 70%) 0 0 / 300% 100%;

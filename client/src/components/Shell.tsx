@@ -215,6 +215,8 @@ function WakingNote() {
 }
 
 export function Shell() {
+  // Tells the opening screen (public/theme.js) that the page behind it is drawn
+  useEffect(() => { window.dispatchEvent(new Event('app-ready')); }, []);
   useLiveUpdates();
   const notices = useNotices();
   const { user } = useAuth();

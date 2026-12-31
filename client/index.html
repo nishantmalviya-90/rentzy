@@ -17,13 +17,14 @@
   <body>
     <!-- The opening screen is plain HTML and CSS, so it plays while the React app is still loading -->
     <div id="intro" aria-hidden="true">
-      <svg viewBox="0 0 64 64" width="116" height="116" fill="none">
-        <path class="a1" pathLength="1" d="M18 43L47 23H17" />
-        <path class="a2" pathLength="1" d="M18 43H47" />
-        <path class="a3" pathLength="1" d="M37 13L47 23" />
-        <path class="a3" pathLength="1" d="M27 52L18 43" />
-      </svg>
-      <p><span>R</span><span>e</span><span>n</span><span>t</span><span>z</span><span>y</span></p>
+      <div class="z">
+        <b style="--x: 18; --y: 43; --len: 35.23; --turn: -34.6deg; --at: 0.1s; --for: 0.42s"><i></i></b>
+        <b style="--x: 47; --y: 23; --len: 30; --turn: 180deg; --at: 0.44s; --for: 0.38s"><i></i></b>
+        <b style="--x: 18; --y: 43; --len: 29; --turn: 0deg; --at: 0.44s; --for: 0.38s"><i></i></b>
+        <b style="--x: 47; --y: 23; --len: 14.14; --turn: -135deg; --at: 0.7s; --for: 0.28s"><i></i></b>
+        <b style="--x: 18; --y: 43; --len: 12.73; --turn: 45deg; --at: 0.7s; --for: 0.28s"><i></i></b>
+      </div>
+      <p><span style="--n: 0">R</span><span style="--n: 1">e</span><span style="--n: 2">n</span><span style="--n: 3">t</span><span style="--n: 4">z</span><span style="--n: 5">y</span></p>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
