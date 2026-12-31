@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Rentzy: rent it for the days you need it</title>
+    <meta name="description" content="Rent cameras, bikes, outfits, tents and tools from people nearby. Pick your dates, pay for those days, and get your deposit back." />
+    <meta property="og:title" content="Rentzy: rent it for the days you need it" />
+    <meta property="og:description" content="Cameras, bikes, outfits, tents and tools from people nearby. Try it as a renter, an owner or an admin." />
+    <meta name="theme-color" content="#6a35e0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/logo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/intro.css" />
+    <!-- Sets the colors and decides about the opening animation before the first paint -->
+    <script src="/theme.js"></script>
+  </head>
+  <body>
+    <!-- The opening screen is plain HTML and CSS, so it plays while the React app is still loading -->
+    <div id="intro" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="116" height="116" fill="none">
+        <path class="a1" pathLength="1" d="M18 43L47 23H17" />
+        <path class="a2" pathLength="1" d="M18 43H47" />
+        <path class="a3" pathLength="1" d="M37 13L47 23" />
+        <path class="a3" pathLength="1" d="M27 52L18 43" />
+      </svg>
+      <p><span>R</span><span>e</span><span>n</span><span>t</span><span>z</span><span>y</span></p>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

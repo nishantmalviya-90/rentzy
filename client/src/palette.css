@@ -1,0 +1,42 @@
+/* Every color of the website. "Sunset Aurora" in light and dark. */
+:root {
+  --violet: #6a35e0;
+  --rose: #c22f78;
+  --peach: #ffd0a8;
+  --on-peach: #22123b;
+  --tile: linear-gradient(135deg, #cdb8ff, #ffb9c9 55%, #ffd9a8);
+  --page: #fbf7ff;
+  --surface: #ffffff;
+  --sunk: #f1e9fc;
+  --ink: #22123b;
+  --muted: #66567f;
+  --line: #e0d3f3;
+  --brand: #6a35e0;
+  --brand-soft: #ece2ff;
+  --good: #11694a;
+  --good-soft: #d9f4e7;
+  --warn: #864600;
+  --warn-soft: #ffe8d0;
+  --star: #cf7200;
+  --bad: #b3203f;
+  --bad-soft: #ffe1e7;
+}
+.dark {
+  color-scheme: dark;
+  --tile: linear-gradient(135deg, #59409c, #8a3f6b 55%, #96663f);
+  --page: #150c24;
+  --surface: #201434;
+  --sunk: #2a1c43;
+  --ink: #f6f0ff;
+  --muted: #b9a9d3;
+  --line: #3d2b5d;
+  --brand: #bda2ff;
+  --brand-soft: #37245c;
+  --good: #7fdcb2;
+  --good-soft: #123a2c;
+  --warn: #ffc48b;
+  --warn-soft: #46290f;
+  --star: #ffb765;
+  --bad: #ff9db0;
+  --bad-soft: #4c1526;
+}
